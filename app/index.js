@@ -1,12 +1,9 @@
-import { Redirect } from 'expo-router';
+import { Redirect } from "expo-router";
 
 export default function Entry() {
-  // Yahan aap apna auth check logic laga sakte hain
-  const isLoggedIn = true; 
+  const isLoggedIn = false; // later Redux se lo
 
-  if (!isLoggedIn) {
-    return <Redirect href="/(auth)/login" />;
-  }
-
-  return <Redirect href="/(tabs)" />;
+  return isLoggedIn
+    ? <Redirect href="/(tabs)/index" />
+    : <Redirect href="/(auth)/login" />;
 }
